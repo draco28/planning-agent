@@ -1,0 +1,25 @@
+# Python
+__pycache__
+*.py[cod]
+*.egg-info
+dist
+build
+*.egg
+
+# Virtual environment
+venv
+.venv
+
+# IDE
+.vscode
+.idea
+
+# Environment
+.env
+
+# Session data (runtime files, not code)
+sessions
+plans
+
+# OS
+.DS_Store
