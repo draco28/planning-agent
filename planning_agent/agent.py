@@ -47,7 +47,7 @@ def agent_loop():
             )
         
             message = response.choices[0].message
-            print(f"DEBUG: tool_calls = {message.tool_calls}, content = {message.content[:50] if message.content else 'None'}")
+            #print(f"DEBUG: tool_calls = {message.tool_calls}, content = {message.content[:50] if message.content else 'None'}")
 
             if message.tool_calls:
                 # Execute tool calls
