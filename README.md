@@ -13,8 +13,8 @@ A conversational CLI agent that helps users create and refine plans through natu
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/Planning-agent-assignment.git
-cd Planning-agent-assignment
+git clone https://github.com/draco28/planning-agent.git
+cd planning-agent
 
 # Using uv (recommended)
 uv sync
