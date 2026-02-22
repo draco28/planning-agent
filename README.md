@@ -27,8 +27,9 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
-GLM_API_KEY=your_api_key
-GLM_BASE_URL=your_base_url
+API_KEY=your_api_key
+BASE_URL=your_base_url
+MODEL_NAME=your_model_name
 ```
 
 ### Running the Agent
