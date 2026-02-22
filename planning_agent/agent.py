@@ -3,7 +3,7 @@ from openai import OpenAI
 from planning_agent.config import MODEL_NAME, API_KEY, BASE_URL
 from planning_agent.tools import tools, execute_tool
 from planning_agent.prompts import system_prompt
-from planning_agent.context import threshold_check, compression_triggered, count_tokens
+from planning_agent.context import threshold_check, compression_triggered
 
 import json
 
@@ -29,12 +29,8 @@ def agent_loop():
         while True:
 
             #Threshold check on each iteration
-            print(f"current token consumed : {count_tokens(messages)}")
             if threshold_check(messages):
-                previous_tokens = count_tokens(messages)
                 messages = compression_triggered(messages, llm)
-                compressed_tokens = count_tokens(messages)
-                print(f"Context compressed : {previous_tokens} to {compressed_tokens}")
 
             # Graceful exit if max iterations reached
             if iteration >= max_iterations:
@@ -56,7 +52,6 @@ def agent_loop():
             )
         
             message = response.choices[0].message
-            #print(f"DEBUG: tool_calls = {message.tool_calls}, content = {message.content[:50] if message.content else 'None'}")
 
             if message.tool_calls:
                 # Execute tool calls
