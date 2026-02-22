@@ -1,4 +1,6 @@
 from planning_agent.plan_manager import handler
+from planning_agent.prompts import executive_summary_prompt
+from planning_agent.config import MODEL_NAME
 
 tools = [
     {
@@ -143,10 +145,38 @@ tools = [
                 "properties": {}
             }
         }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "summarize_conversation",
+            "description": "Summarize the conversation history into an executive summary",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        }
     }
 ]
 
-def execute_tool(tool_name: str, tool_args: dict):
+
+def summarize_conversation(messages: list, llm):
+    messages_text = ""
+    for message in messages:
+        if message.get("content") is None:
+            continue
+        messages_text += message["role"] + ": " + message["content"] + "\n"
+
+    summary_messages = [{"role": "system", "content": executive_summary_prompt}, {"role": "user", "content": messages_text}]
+    response = llm.chat.completions.create(
+        model = MODEL_NAME,
+        messages = summary_messages,
+    )
+    return response.choices[0].message.content
+    
+def execute_tool(tool_name: str, tool_args: dict, messages: list = None, llm = None):
+    if tool_name == "summarize_conversation":
+        return summarize_conversation(messages, llm)
     result = handler[tool_name](**tool_args)
     return result
 

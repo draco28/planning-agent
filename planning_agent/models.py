@@ -18,7 +18,7 @@ class Plan(BaseModel):
 class Version(BaseModel):
     plan: Plan
     version: int
-    changes: list[str]
+    changes: dict
     change_summary: str
 
 class Session(BaseModel):
